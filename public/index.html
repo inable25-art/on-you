@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>on&amp;you 청년회 어드벤트 캘린더</title>
+<link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@400;600;800&family=Abril+Fatface&display=swap" rel="stylesheet">
+<style>
+:root{--red:#b9504f;--green:#3f5b43;--ink:#4a2a2a;--sub:#8c6b68;--line:#efe4e1;--in:#f6f1ef;--card:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;display:flex;justify-content:center;color:var(--ink);font-family:"NanumSquare","Nanum Square","Gothic A1","Noto Sans KR",system-ui,sans-serif;letter-spacing:-.2px;background:radial-gradient(circle,#fff9 1.4px,transparent 2px) 0 0/58px 58px,radial-gradient(circle,#fff6 1px,transparent 2px) 29px 29px/87px 87px,linear-gradient(#a85553,#974644) fixed}
+button,input,textarea{font-family:inherit;letter-spacing:inherit}
+.flake{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;z-index:0;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px)}}
+#app{position:relative;z-index:1;width:100%;max-width:480px;min-height:100vh;padding-bottom:100px}
+.hd1{text-align:center;padding:34px 20px 0;color:#f8e3df}
+.hd1 small{font-size:12px;letter-spacing:2px;opacity:.85}
+.hd1 h1{margin:8px 0 4px;font-size:27px;font-weight:600;letter-spacing:5px}
+.hd1 em{display:block;font-style:normal;font-size:10.5px;letter-spacing:2.5px;opacity:.9}
+.hd1 p{margin:14px 0 0;font-size:13px;opacity:.9}
+.pgb{width:150px;height:5px;background:#ffffff33;border-radius:3px;margin:10px auto 0;overflow:hidden}.pgb i{display:block;height:100%;width:0;background:#f3dfae;transition:width .5s}
+.panel{position:relative;margin:112px 18px 0;background:#fff;border-radius:0 0 26px 26px;padding:14px;box-shadow:0 18px 40px #4a181866}
+.panel:before{content:"";position:absolute;left:-10px;right:-10px;top:-62px;height:90px;background:#fff;border-radius:70px 70px 0 0}
+.panel:after{content:"";position:absolute;left:8px;right:8px;top:-76px;height:90px;background:#d3e0ea;border-radius:80px 80px 0 0;z-index:-1}
+.house{position:absolute;left:50%;top:-104px;width:250px;margin-left:-125px;z-index:2}
+.grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.tl{aspect-ratio:1;border:0;border-radius:14px;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;transition:transform .12s,background .4s;padding:2px}
+.tl:active{transform:scale(.93)}
+.tl b{font-family:"Abril Fatface",Georgia,serif;font-weight:400;font-size:29px;line-height:1;background:linear-gradient(160deg,#f6e4b4,#c39a4f 55%,#ecd397);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 #0002)}
+.u0{background:#dfe3e5}.u1{background:#ecdfd3}.u2{background:#ecd0cd}
+.u0 b,.u1 b,.u2 b{background:linear-gradient(160deg,#d9bf84,#bf9c5a);-webkit-background-clip:text;background-clip:text;opacity:.7}
+.r0{background:var(--green)}.r1{background:var(--red)}
+.lk{opacity:.55}.lk:after{content:"🔒";position:absolute;right:5px;bottom:3px;font-size:10px}
+.g{background:repeating-conic-gradient(#c0555a 0 9deg,#fff 9deg 18deg)!important;border-radius:50%}
+.g:before{content:"";position:absolute;inset:7px;border-radius:50%;background:#f1ecea}.g.r0:before,.g.r1:before{background:#f3dfae}
+.g span{position:relative;font-size:24px}
+.rec .tl b{font-size:15px;position:absolute;top:7px;left:9px}
+.nk{font-size:9.5px;line-height:1.25;margin-top:14px;text-align:center;word-break:break-all;max-height:30px;overflow:hidden;color:#fff;font-weight:800;padding:0 3px}.nk.e{color:#b8a29d;font-weight:400}
+.sec{font-size:13px;color:var(--sub);text-align:center;margin:12px 0 -4px;font-weight:600;letter-spacing:1px}
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;display:flex;background:#fffaf8;border-radius:22px 22px 0 0;box-shadow:0 -8px 24px #4a181844;padding-bottom:env(safe-area-inset-bottom,0px);z-index:10}
+nav button{flex:1;border:0;background:none;padding:11px 0 9px;font-size:11px;font-weight:600;color:#a8938f;cursor:pointer}nav button+button{border-left:1px solid var(--line)}
+nav svg{display:block;margin:0 auto 3px;width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}nav button.on{color:var(--red)}
+.ov{position:fixed;inset:0;background:#2a0c0c99;display:flex;align-items:flex-end;justify-content:center;z-index:30;animation:fi .2s}
+@keyframes fi{from{opacity:0}}@keyframes up{from{transform:translateY(100%)}}
+.sh{background:#fffaf8;width:100%;max-width:480px;border-radius:28px 28px 0 0;padding:10px 22px calc(18px + env(safe-area-inset-bottom,0px));max-height:90vh;display:flex;flex-direction:column;animation:up .32s cubic-bezier(.2,.9,.3,1)}
+.hd{width:38px;height:4px;border-radius:2px;background:#e6d8d4;margin:0 auto 18px}
+.sh h2{margin:0;font-size:22px;font-weight:800;line-height:1.35;color:var(--red)}
+.sh .d{color:var(--sub);font-size:14px;margin:6px 0 16px}
+.scr{overflow:auto;flex:1;font-size:16px;line-height:1.8;min-height:90px;margin-bottom:14px;white-space:pre-wrap}
+.ft{display:flex;gap:8px;padding-top:6px}
+.btn{flex:1;border:0;border-radius:16px;background:var(--red);color:#fff;font-weight:800;font-size:16px;height:56px;cursor:pointer;box-shadow:0 4px 0 #8f3a39}.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8f3a39}.btn:disabled{opacity:.35}
+.btn.s{background:var(--in);color:var(--ink);font-weight:600;font-size:15px;box-shadow:none;text-decoration:none;display:flex;align-items:center;justify-content:center}
+.field{display:flex;align-items:center;gap:10px;background:var(--in);border-radius:16px;padding:0 16px;height:60px;margin-bottom:14px}.field span{font-weight:800;white-space:nowrap}
+input,textarea{border:0;background:transparent;color:var(--ink);font-size:17px;width:100%;outline:none}.field input{height:100%}
+textarea.ta{background:var(--in);border-radius:16px;padding:16px;height:190px;resize:none;font-size:16px;line-height:1.6}
+.cnt{text-align:right;font-size:12px;color:var(--sub);margin:6px 2px 12px}
+.log{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}.log:first-child{border:0}
+.av{width:38px;height:38px;border-radius:50%;background:var(--green);color:#f3dfae;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.log b{font-size:15px}.log small{color:var(--sub);margin-left:6px}.log p{margin:4px 0 0;font-size:15px;line-height:1.65;white-space:pre-wrap}
+.empty{text-align:center;color:var(--sub);padding:30px 0}
+.toast{position:fixed;left:50%;bottom:104px;transform:translateX(-50%);background:#3a1a1aee;color:#fff;padding:12px 20px;border-radius:14px;font-size:14px;z-index:99;max-width:90%;animation:fi .2s}
+.gift{font-size:96px;text-align:center;animation:bn 1.3s infinite;cursor:pointer;border:0;background:none;display:block;margin:10px auto 22px}
+@keyframes bn{50%{transform:translateY(-8px) rotate(-4deg)}}
+.verse{font-size:18px;line-height:1.75;text-align:center;font-weight:600;margin:10px 0 4px}.ctr{text-align:center}
+.rise{animation:rise .9s cubic-bezier(.2,1.2,.4,1)}@keyframes rise{from{transform:scale(.7) translateY(60px);opacity:0}}
+#intro{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s;background:radial-gradient(circle,#fff9 1.4px,transparent 2px) 0 0/58px 58px,radial-gradient(circle at 50% 55%,#b4605d,#8c3f3d)}
+#intro.gone{opacity:0;pointer-events:none}#intro.hid{display:none}
+.it{text-align:center;color:#f8e3df;position:absolute;top:13%;transition:opacity .4s}.it small{letter-spacing:3px;font-size:12px}.it h2{margin:10px 0 0;font-size:26px;font-weight:600;line-height:1.4;letter-spacing:2px}
+.gb{position:relative;width:200px;height:210px;margin-top:40px;cursor:pointer;animation:fl 2.6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.body{position:absolute;bottom:0;left:10px;width:180px;height:130px;background:linear-gradient(90deg,#4d7154,#3f5b43 50%,#365039);border-radius:4px 4px 12px 12px;box-shadow:0 20px 30px #3a121266;transition:transform .8s .9s,opacity .6s 1s}
+.body:before,.lid:before{content:"";position:absolute;top:0;bottom:0;left:50%;width:30px;margin-left:-15px;background:linear-gradient(90deg,#d9bd80,#f3e0ab 50%,#d0b074)}
+.lid{position:absolute;bottom:122px;left:0;width:200px;height:48px;background:linear-gradient(#5d8564,#3f5b43);border-radius:8px;transition:transform .9s .35s cubic-bezier(.3,1.5,.5,1),opacity .6s 1s}
+.bow{position:absolute;left:50%;top:-38px;width:0;height:0;transition:transform .5s,opacity .5s}
+.lp{position:absolute;top:-8px;width:56px;height:42px;border:12px solid #e3c987;border-radius:50% 50% 50% 10%;box-shadow:0 3px 4px #0004}
+.lp.l{left:-62px;transform:rotate(-18deg)}.lp.r{left:6px;transform:scaleX(-1) rotate(-18deg)}
+.kn{position:absolute;left:-14px;top:6px;width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e6b8,#c9a45c);box-shadow:0 2px 4px #0005}
+.shake .bow{animation:wg .5s}@keyframes wg{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.open .bow{transform:scale(0) rotate(50deg);opacity:0}.open .lid{transform:translateY(-190px) rotate(-16deg);opacity:0}.open .body{transform:scale(.5) translateY(60px);opacity:0}.open .it{opacity:0}.open{animation:none}
+#go{position:absolute;left:24px;right:24px;bottom:calc(36px + env(safe-area-inset-bottom,0px));max-width:432px;margin:auto;height:58px;border:0;border-radius:18px;background:#fbf1de;color:#8f3a39;font-weight:800;font-size:17px;box-shadow:0 4px 0 #c9a45c;transition:opacity .3s}#intro.open #go{opacity:0;pointer-events:none}
+.sp{position:fixed;z-index:60;color:#f6e4b4;font-size:18px;pointer-events:none;animation:sp 1s ease-out forwards}@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(.3) rotate(200deg);opacity:0}}
+</style></head><body>
+<div id="app" class="cal">
+<div class="hd1"><small>on&amp;you 청년회</small><h1>크리스마스 달력</h1><em>— CHRISTMAS ADVENT CALENDAR —</em><p id="who">매일 한 장의 말씀과 함께, 성탄절을 기다려요 ♡</p><div class="pgb"><i id="fill"></i></div></div>
+<div class="panel" id="panel">
+<svg class="house" viewBox="0 0 250 110"><g><path d="M14 104 L36 48 L58 104Z" fill="#3f5b43"/><path d="M192 104 L214 48 L236 104Z" fill="#3f5b43"/><rect x="33" y="100" width="6" height="8" fill="#8a6a4a"/><rect x="211" y="100" width="6" height="8" fill="#8a6a4a"/><g fill="#c0555a"><circle cx="30" cy="80" r="3"/><circle cx="44" cy="90" r="3"/><circle cx="36" cy="64" r="3"/><circle cx="208" cy="82" r="3"/><circle cx="222" cy="92" r="3"/><circle cx="214" cy="66" r="3"/></g><rect x="70" y="52" width="110" height="52" fill="#d8b98a"/><path d="M60 58 L125 8 L190 58" fill="#d8b98a" stroke="#c9a574" stroke-width="3"/><path d="M60 58 L125 8 L190 58" fill="none" stroke="#3f5b43" stroke-width="6" stroke-dasharray="0 12" stroke-linecap="round"/><path d="M60 58 L125 8 L190 58" fill="none" stroke="#c0555a" stroke-width="6" stroke-dasharray="0 12" stroke-dashoffset="-6" stroke-linecap="round"/><circle cx="125" cy="40" r="10" fill="#fff" stroke="#c0555a" stroke-width="2"/><path d="M125 30v20M115 40h20" stroke="#c0555a" stroke-width="2"/><path d="M106 104V82a19 19 0 0 1 38 0v22z" fill="#fff"/><path d="M100 104V84M150 104V84" stroke="#c0555a" stroke-width="5" stroke-dasharray="6 6"/><path d="M125 0l2.5 6 6 .6-4.6 4 1.6 6-5.5-3.4-5.5 3.4 1.6-6-4.6-4 6-.6z" fill="#e3c987"/></g></svg>
+<div class="grid" id="grid"></div></div>
+<nav><button id="n1" class="on"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>캘린더</button><button id="n2"><svg viewBox="0 0 24 24"><path d="M12 6.5C10 5 7 4.5 4 5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V5c-3-.5-6 0-8 1.5zM12 6.5v13"/></svg>묵상기록</button></nav>
+</div>
+<div id="intro"><div class="it"><small>on&amp;you 청년회</small><h2>말씀 선물이<br>도착했어요</h2></div>
+<div class="gb" id="gb"><div class="body"></div><div class="lid"><div class="bow"><i class="lp l"></i><i class="lp r"></i><i class="kn"></i></div></div></div>
+<button id="go">선물 열기</button></div>
+<script>
+const ENFORCE=false; // true: 12월 N일부터 N번 박스가 열립니다
+const LUKE_TEXT={}; // 예: LUKE_TEXT[1]="본문..."
+const ORDER=[14,3,21,8,17,25,6,12,1,19,10,23,4,16,9,22,2,13,20,7,24,11,18,5,15];
+const $=s=>document.querySelector(s);let nick="",mode="cal",col=null,gotDb=false,shown=false;const E={};
+function hid(d,n){let h=5381;for(const c of n)h=(h*33^c.charCodeAt(0))>>>0;return d+"_"+h.toString(36)}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function toast(m){const t=el("div","toast",m);document.body.append(t);setTimeout(()=>t.remove(),2400)}
+const mine=d=>nick&&E[hid(d,nick)];
+const byDay=d=>Object.values(E).filter(e=>e.day===d).sort((a,b)=>a.ts-b.ts);
+function modal(build){const o=el("div","ov"),s=el("div","sh");s.append(el("div","hd"));const close=()=>o.remove();o.onclick=e=>{if(e.target===o)close()};build(s,close);o.append(s);document.body.append(o)}
+function render(){const g=$("#grid");g.innerHTML="";$("#app").className=mode;let c=0;for(let d=1;d<=25;d++)if(mine(d))c++;$("#fill").style.width=c*4+"%";
+ ORDER.forEach(d=>{const open=!ENFORCE||new Date()>=new Date(2026,11,d);const l=byDay(d).map(e=>e.nick);const deep=mode==="cal"?!!mine(d):l.length>0;
+  const b=el("button","tl "+(deep?"r"+d%2:"u"+d%3)+(d===25?" g":"")+(!open&&mode==="cal"?" lk":""));
+  if(mode==="cal"){if(d===25)b.append(el("span",null,"🎁"));else b.append(el("b",null,d))}
+  else{b.append(el("b",null,d));b.append(el("span","nk"+(l.length?"":" e"),l.length?l.slice(0,2).join(", ")+(l.length>2?" +"+(l.length-2):""):"-"))}
+  b.onclick=()=>mode==="cal"?(open?openDay(d):toast("12월 "+d+"일에 열려요 🎄")):openLog(d);g.append(b)})}
+function openDay(d){
+ if(d===25)return modal((s,close)=>{s.append(el("h2",null,"메리 크리스마스 🎁"),el("div","d","12월 25일 · 선물 카드"));
+  s.append(el("div","verse","“오늘 다윗의 동네에 너희를 위하여 구주가 나셨으니 곧 그리스도 주시니라”"),el("div","d ctr","누가복음 2:11"),el("div","d ctr","25일 동안 함께 말씀 읽은 on&you 청년회 가족 모두를 축복합니다"));
+  const f=el("div","ft"),b=el("button","btn",mine(25)?"묵상 남기기":"선물 받기");b.onclick=()=>{close();if(!mine(25))save(25,"");openNote(25)};f.append(b);s.append(f)});
+ modal((s,close)=>{s.append(el("h2",null,"누가복음 "+d+"장"),el("div","d","12월 "+d+"일 오늘의 말씀"));
+  s.append(el("div","scr",LUKE_TEXT[d]||"아래 '성경 열어 읽기'로 누가복음 "+d+"장을 읽고 돌아와 아멘을 눌러주세요."));
+  const f=el("div","ft"),a=el("a","btn s","성경 열어 읽기");a.href="https://www.bskorea.or.kr/bible/korbibReadpage.php?version=GAE&book=luk&chap="+d;a.target="_blank";a.rel="noopener";
+  const b=el("button","btn",mine(d)?"묵상 수정하기":"아멘");b.onclick=()=>{close();if(!mine(d))save(d,"");openNote(d)};f.append(a,b);s.append(f)})}
+function openNote(d){modal((s,close)=>{const h=el("h2",null,"오늘의 묵상을\n짧게 나눠주세요");h.style.whiteSpace="pre-line";s.append(h,el("div","d","누가복음 "+d+"장 · 최대 1000자"));
+ const t=el("textarea","ta");t.maxLength=1000;t.placeholder="마음에 남은 구절이나 받은 은혜를 적어보세요";t.value=(mine(d)||{}).text||"";
+ const c=el("div","cnt",t.value.length+" / 1000");t.oninput=()=>c.textContent=t.value.length+" / 1000";
+ const f=el("div","ft"),b=el("button","btn","기록 완료");b.onclick=()=>{save(d,t.value.trim());close();toast("기록했어요 ✨");checkDone()};f.append(b);s.append(t,c,f)})}
+function save(d,text){const id=hid(d,nick),v={day:d,nick,text,ts:Date.now()};E[id]=v;render();
+ fetch("/api/entries",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(v)}).then(r=>{if(!r.ok)throw 0}).catch(()=>toast("저장에 실패했어요. 잠시 후 다시 시도해주세요"))}
+function openLog(d){modal(s=>{const l=byDay(d);s.append(el("h2",null,d===25?"선물 카드":"누가복음 "+d+"장"),el("div","d",l.length?l.length+"명이 함께 읽었어요":"아직 아무도 없어요"));
+ const sc=el("div","scr");sc.style.whiteSpace="normal";if(!l.length)sc.append(el("div","empty","첫 번째로 읽어보세요 🕊️"));
+ l.forEach(e=>{const r=el("div","log");r.append(el("div","av",[...e.nick][0]));const b=el("div"),h=el("div");h.append(el("b",null,e.nick),el("small",null,new Date(e.ts).toLocaleDateString("ko-KR",{month:"numeric",day:"numeric"})));b.append(h,el("p",null,e.text||"묵상 글 없이 읽었어요"));r.append(b);sc.append(r)});s.append(sc)})}
+function checkDone(){if(shown)return;for(let d=1;d<=25;d++)if(!mine(d))return;shown=true;setTimeout(final,500)}
+function final(){modal((s,close)=>{const g=el("button","gift","🎁"),h=el("div","d ctr","모든 말씀을 마친 당신에게 선물이 도착했어요");s.append(el("h2","ctr","25일의 여정 완료!"),h,g);
+ g.onclick=()=>{g.remove();h.remove();const w=el("div","ctr");w.innerHTML='<svg viewBox="0 0 200 150" width="200"><path d="M20 120 L40 90 H160 L180 120Z" fill="#b88a55"/><ellipse cx="100" cy="88" rx="58" ry="22" fill="#fff6e5"/><circle cx="100" cy="62" r="19" fill="#f5c9a0"/><path d="M82 60q18-24 36 0" fill="#7a4a2a"/><circle cx="93" cy="64" r="2" fill="#333"/><circle cx="107" cy="64" r="2" fill="#333"/><path d="M95 71q5 4 10 0" stroke="#c0504a" fill="none"/><ellipse cx="100" cy="42" rx="26" ry="6" fill="none" stroke="#e9b949" stroke-width="3"/><path d="M100 4l4 10 10 1-8 7 3 10-9-6-9 6 3-10-8-7 10-1z" fill="#e9b949"/></svg>';
+  s.append(w,el("div","verse","“지극히 높은 곳에서는 하나님께 영광이요 땅에서는 기뻐하심을 입은 사람들 중에 평화로다 하니라”"),el("div","d ctr","누가복음 2:14"));const f=el("div","ft"),b=el("button","btn","닫기");b.onclick=close;f.append(b);s.append(f)}})}
+function setMode(m){mode=m;$("#n1").className=m==="cal"?"on":"";$("#n2").className=m==="rec"?"on":"";render()}
+$("#n1").onclick=()=>setMode("cal");$("#n2").onclick=()=>setMode("rec");
+function askNick(){modal((s,close)=>{const h=el("h2",null,"이름 혹은 닉네임을\n작성해주세요");h.style.whiteSpace="pre-line";s.append(h,el("div","d","닉네임별로 읽은 기록과 묵상이 저장돼요"));
+ const r=el("div","field");r.append(el("span",null,"하나님의 자녀"));const i=el("input");i.maxLength=12;i.placeholder="000";r.append(i);
+ const f=el("div","ft"),b=el("button","btn","시작하기");b.disabled=true;i.oninput=()=>b.disabled=!i.value.trim();
+ b.onclick=()=>{nick=i.value.trim();$("#who").textContent="하나님의 자녀 "+nick+"님, 반가워요";close();render();checkDone()};f.append(b);s.append(r,f);
+ s.parentNode.onclick=null;setTimeout(()=>i.focus(),400)})}
+let opened=false;
+function openGift(){if(opened)return;opened=true;const it=$("#intro"),gb=$("#gb");it.classList.add("shake");
+ setTimeout(()=>{it.classList.add("open");const r=gb.getBoundingClientRect();
+  for(let i=0;i<18;i++){const p=el("span","sp","✦");const a=Math.random()*6.28,k=90+Math.random()*130;p.style.left=r.left+r.width/2+"px";p.style.top=r.top+60+"px";p.style.setProperty("--x",Math.cos(a)*k+"px");p.style.setProperty("--y",Math.sin(a)*k-40+"px");setTimeout(()=>p.remove(),1100);document.body.append(p)}},550);
+ setTimeout(()=>{it.classList.add("gone");$("#panel").classList.add("rise");setTimeout(()=>{it.classList.add("hid");askNick()},650)},1900)}
+$("#go").onclick=openGift;$("#gb").onclick=openGift;
+for(let i=0;i<24;i++){const f=el("div","flake","❄");f.style.cssText="left:"+Math.random()*100+"%;font-size:"+(8+Math.random()*12)+"px;animation-duration:"+(8+Math.random()*10)+"s;animation-delay:-"+Math.random()*12+"s";document.body.append(f)}
+render();
+async function pull(){try{const r=await fetch("/api/entries");const a=await r.json();let ch=false;a.forEach(v=>{const id=hid(v.day,v.nick);if(!E[id]||E[id].ts<v.ts){E[id]=v;ch=true}});if(ch){render();if(nick)checkDone()}}catch(e){}}
+pull();setInterval(pull,8000);
+</script></body></html>
